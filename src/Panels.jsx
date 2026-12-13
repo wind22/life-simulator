@@ -59,8 +59,9 @@ function Slots({slots,save,restore,erase}) {
 function Switch({label,on,toggle}) {
   return <div className="row setting">{label}<button className={'mini '+(on?'pink':'')} role="switch" aria-label={label} aria-checked={on} onClick={toggle}>{on?'开启':'关闭'}</button></div>
 }
-function Settings({onMusic,playing,sfx,toggleSfx,motion,toggleMotion,restart}) {
+function Settings({swap,onMusic,playing,sfx,toggleSfx,motion,toggleMotion,restart}) {
   return <>
+    <div className="row setting">经典剧情模式<button className="mini pink" onClick={swap}>进入自由人生</button></div>
     <Switch label="背景音乐" on={playing} toggle={onMusic}/>
     <Switch label="按键音效" on={sfx} toggle={toggleSfx}/>
     <Switch label="界面动效" on={motion} toggle={toggleMotion}/>

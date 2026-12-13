@@ -37,6 +37,7 @@ export const stats = [
 ]
 export const menu = [['diary','人生履历'],['id','个人档案'],['people','人际关系'],['save','存档']]
 export function yuan(n,short = false) {
+  if(short && n>=10000000) return "¥"+(n/100000000).toFixed(2)+"亿"
   if (short && n >= 100000) return '¥'+(n/10000).toFixed(1).replace(/\.0$/, '')+'万'
   return '¥'+n.toLocaleString('en-US')
 }
@@ -73,7 +74,7 @@ export function Nameplate({state,open}) {
   </button>
 }
 
-function Choice({option, onSelect, index}) {
+export function Choice({option, onSelect, index}) {
   return <button className={'choice tone-'+index} onClick={onSelect}>
     <Frame type="choice"/>
     <Icon name={option.icon}/>
